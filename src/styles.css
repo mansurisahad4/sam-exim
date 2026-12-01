@@ -1,0 +1,153 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SAM Exim design system — warm spice-trade palette.
+ * Saffron / turmeric accents on cream, with deep cardamom green as primary.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-spice: var(--spice);
+  --color-spice-foreground: var(--spice-foreground);
+  --color-leaf: var(--leaf);
+  --color-clay: var(--clay);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: 0 18px 40px -24px oklch(0.28 0.06 60 / 0.35);
+  --shadow-lift: 0 30px 60px -30px oklch(0.28 0.06 60 / 0.45);
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.985 0.012 85);
+  --foreground: oklch(0.24 0.03 65);
+  --card: oklch(1 0.004 90);
+  --card-foreground: oklch(0.24 0.03 65);
+  --popover: oklch(1 0.004 90);
+  --popover-foreground: oklch(0.24 0.03 65);
+  --primary: oklch(0.38 0.078 148);
+  --primary-foreground: oklch(0.98 0.015 90);
+  --secondary: oklch(0.94 0.03 84);
+  --secondary-foreground: oklch(0.32 0.05 70);
+  --muted: oklch(0.945 0.022 86);
+  --muted-foreground: oklch(0.5 0.035 70);
+  --accent: oklch(0.75 0.16 62);
+  --accent-foreground: oklch(0.24 0.05 60);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --border: oklch(0.9 0.024 85);
+  --input: oklch(0.9 0.024 85);
+  --ring: oklch(0.68 0.14 62);
+  --spice: oklch(0.66 0.18 48);
+  --spice-foreground: oklch(0.99 0.01 90);
+  --leaf: oklch(0.52 0.09 150);
+  --clay: oklch(0.42 0.07 45);
+}
+
+.dark {
+  --background: oklch(0.19 0.025 60);
+  --foreground: oklch(0.96 0.015 90);
+  --card: oklch(0.24 0.03 60);
+  --card-foreground: oklch(0.96 0.015 90);
+  --popover: oklch(0.24 0.03 60);
+  --popover-foreground: oklch(0.96 0.015 90);
+  --primary: oklch(0.72 0.12 150);
+  --primary-foreground: oklch(0.18 0.03 60);
+  --secondary: oklch(0.3 0.035 60);
+  --secondary-foreground: oklch(0.96 0.015 90);
+  --muted: oklch(0.3 0.03 60);
+  --muted-foreground: oklch(0.75 0.03 80);
+  --accent: oklch(0.75 0.16 62);
+  --accent-foreground: oklch(0.2 0.04 60);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.14 62);
+  --spice: oklch(0.7 0.17 48);
+  --spice-foreground: oklch(0.17 0.03 60);
+  --leaf: oklch(0.68 0.1 150);
+  --clay: oklch(0.72 0.08 45);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-spice);
+}
+
+@utility surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility grain-bg {
+  background-image: radial-gradient(
+      circle at 12% 18%,
+      oklch(0.75 0.16 62 / 0.18),
+      transparent 45%
+    ),
+    radial-gradient(circle at 88% 6%, oklch(0.52 0.09 150 / 0.16), transparent 42%);
+}
