@@ -87,7 +87,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Circular Logo */}
           <Link to="/" className="relative z-10 flex items-center">
-            <div className="-mt-6 grid size-20 place-items-center rounded-full bg-white p-2 shadow-md sm:size-24">
+            <div className="mt-2 grid size-20 place-items-center rounded-full bg-white p-2 shadow-md sm:mt-4 sm:size-24">
               <img
                 src={company.logo}
                 alt={company.name}
