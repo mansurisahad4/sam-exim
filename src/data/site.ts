@@ -8,7 +8,7 @@ export const company = {
   email: "info@samexim.in",
   phones: ["+91 99243 98111", "+91 73834 11592"],
   phone: "+91 99243 98111 | +9173834 11592",
-  address: "Gujarat, India",
+  address: "GF-8, Shayaan Homes, In Afrin Park, Bh. Canal, Fatehwadi, Ahmedabad-380055, Gujarat, India",
   logo: "/images/logo.png",
   whatsappUrl: "https://wa.me/919924398111",
 };
