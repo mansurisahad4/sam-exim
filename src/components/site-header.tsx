@@ -10,7 +10,6 @@ const navItems = [
   { to: "/certificates", label: "Certificates" },
   { to: "/contact", label: "Bulk Enquiry" },
   { to: "/blogs", label: "Blogs" },
-  { to: "/contact", label: "Contact Us" },
 ] as const;
 
 export function SiteHeader() {
@@ -138,10 +137,10 @@ export function SiteHeader() {
           {/* CTA Right Button */}
           <div className="hidden lg:block">
             <Link
-              to="/academy"
+              to="/contact"
               className="inline-flex items-center rounded-full bg-[#0d4f7c] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-all hover:bg-[#083858] hover:shadow-lg"
             >
-              Import Export Academy
+              Contact Us
             </Link>
           </div>
 
@@ -172,11 +171,11 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              to="/academy"
+              to="/contact"
               onClick={() => setMobileOpen(false)}
               className="mt-4 inline-block text-center rounded-full bg-[#0d4f7c] py-3 text-sm font-bold uppercase text-white shadow"
             >
-              Import Export Academy
+              Contact Us
             </Link>
             <Link
               to="/admin"

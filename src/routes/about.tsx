@@ -37,7 +37,7 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Intro & 6-Image Grid */}
+      {/* Intro & Product Collage */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
@@ -58,26 +58,14 @@ function AboutPage() {
               </div>
             </div>
 
-            {/* 6 Image Grid */}
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                { name: "Spices", url: "https://samexim.in/wp-content/uploads/2025/07/Whole-Spices.jpg" },
-                { name: "Fresh Fruits", url: "https://samexim.in/wp-content/uploads/2025/07/fruits.jpg" },
-                { name: "Vegetables", url: "https://samexim.in/wp-content/uploads/2025/07/vegetables.jpg" },
-                { name: "Dry Fruits", url: "https://samexim.in/wp-content/uploads/2025/07/dry-fruit.jpg" },
-                { name: "Grains & Pulses", url: "https://samexim.in/wp-content/uploads/2025/07/Pulses.jpg" },
-                { name: "Natural Sweeteners", url: "https://samexim.in/wp-content/uploads/2025/11/sugar-1.jpg" },
-              ].map((tile) => (
-                <div key={tile.name} className="group overflow-hidden rounded-xl bg-gray-100 shadow-sm">
-                  <img
-                    src={tile.url}
-                    alt={tile.name}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="aspect-square size-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-              ))}
+            {/* Product Categories Collage */}
+            <div className="overflow-hidden rounded-2xl bg-gray-100 shadow-md">
+              <img
+                src="/images/about-products-grid.png"
+                alt="SAM Exim Indian Spices, Fruits, Vegetables, Dry Fruits, Pulses, Sweeteners, Herbs, Seeds and Feeds"
+                loading="lazy"
+                className="h-auto w-full object-cover"
+              />
             </div>
           </div>
         </div>
