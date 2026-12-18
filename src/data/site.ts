@@ -11,6 +11,11 @@ export const company = {
   address: "GF-8, Shayaan Homes, In Afrin Park, Bh. Canal, Fatehwadi, Ahmedabad-380055, Gujarat, India",
   logo: "/images/logo.png",
   whatsappUrl: "https://wa.me/919924398111",
+  socials: {
+    facebook: "https://www.facebook.com/sameximimportexportacademy/reels/",
+    youtube: "https://www.youtube.com/@Sameximacademy",
+    instagram: "https://www.instagram.com/samexim_academy/",
+  },
 };
 
 export type Category = {

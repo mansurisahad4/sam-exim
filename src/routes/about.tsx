@@ -78,7 +78,7 @@ function AboutPage() {
             <div className="flex flex-col items-center">
               <div className="w-full max-w-sm overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl">
                 <img
-                  src="/images/founder.png"
+                  src="/images/founder.jpg"
                   alt="Samir Pathan - Co-Founder & Managing Director"
                   className="size-full object-cover"
                 />

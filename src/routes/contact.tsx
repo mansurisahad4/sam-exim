@@ -4,7 +4,6 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { company, categories } from "@/data/site";
-import { adminStore } from "@/lib/admin-store";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -90,21 +89,6 @@ function ContactPage() {
             className="rounded-3xl border border-gray-100 bg-white p-8 shadow-xl grid gap-6 sm:grid-cols-2"
             onSubmit={(e) => {
               e.preventDefault();
-              const fd = new FormData(e.currentTarget);
-              const name = (fd.get("name") as string) || "Trade Buyer";
-              const phone = (fd.get("phone") as string) || "";
-              const email = (fd.get("email") as string) || "";
-              const productCategory = (fd.get("product") as string) || "General Enquiry";
-              const message = (fd.get("message") as string) || "";
-
-              adminStore.addInquiry({
-                name,
-                phone,
-                email,
-                productCategory,
-                message,
-              });
-
               setSent(true);
             }}
           >
