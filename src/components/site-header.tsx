@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react";
 import { company, categories } from "@/data/site";
 import { SocialLinks } from "@/components/social-links";
@@ -16,6 +16,34 @@ const navItems = [
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const openDropdown = () => {
+    clearCloseTimer();
+    setDropdownOpen(true);
+  };
+
+  const scheduleCloseDropdown = () => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+      closeTimerRef.current = null;
+    }, 500);
+  };
+
+  const closeDropdownNow = () => {
+    clearCloseTimer();
+    setDropdownOpen(false);
+  };
+
+  useEffect(() => clearCloseTimer, []);
 
   return (
     <header className="sticky top-0 z-50 w-full shadow-sm">
@@ -70,8 +98,8 @@ export function SiteHeader() {
               <div
                 key={item.label}
                 className="relative"
-                onMouseEnter={() => item.hasDropdown && setDropdownOpen(true)}
-                onMouseLeave={() => item.hasDropdown && setDropdownOpen(false)}
+                onMouseEnter={() => item.hasDropdown && openDropdown()}
+                onMouseLeave={() => item.hasDropdown && scheduleCloseDropdown()}
               >
                 <Link
                   to={item.to}
@@ -85,18 +113,20 @@ export function SiteHeader() {
 
                 {/* Categories Dropdown */}
                 {item.hasDropdown && dropdownOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-gray-100 bg-white py-3 shadow-xl backdrop-blur-md">
-                    {categories.map((c) => (
-                      <Link
-                        key={c.slug}
-                        to="/products/category/$category"
-                        params={{ category: c.slug }}
-                        onClick={() => setDropdownOpen(false)}
-                        className="block px-4 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-red-50 hover:text-red-600"
-                      >
-                        {c.name}
-                      </Link>
-                    ))}
+                  <div className="absolute top-full left-0 pt-2">
+                    <div className="w-64 rounded-xl border border-gray-100 bg-white py-3 shadow-xl backdrop-blur-md">
+                      {categories.map((c) => (
+                        <Link
+                          key={c.slug}
+                          to="/products/category/$category"
+                          params={{ category: c.slug }}
+                          onClick={closeDropdownNow}
+                          className="block px-4 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-red-50 hover:text-red-600"
+                        >
+                          {c.name}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
