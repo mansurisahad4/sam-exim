@@ -2,18 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { blogs } from "@/data/site";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blogs/")({
-  head: () => ({
-    meta: [
-      { title: "Blogs - SAM Exim | Indian Spices & Food Industry Insights" },
-      {
-        name: "description",
-        content:
-          "Read SAM Exim blogs on Indian spices, masala blends, dry fruit mixtures, culinary tips, and international agricultural export trends.",
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Blogs - SAM Exim | Indian Spices & Food Industry Insights",
+      description:
+        "Read SAM Exim blogs on Indian spices, masala blends, dry fruit mixtures, culinary tips, and international agricultural export trends.",
+      path: "/blogs",
+    }),
   component: BlogsPage,
 });
 

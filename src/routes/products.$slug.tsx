@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { categories, products } from "@/data/site";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -12,23 +13,22 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return {
-        meta: [{ title: "Product not found | SAM Exim" }, { name: "robots", content: "noindex" }],
-      };
+      return buildSeoHead({
+        title: "Product not found | SAM Exim",
+        description: "The requested product could not be found.",
+        path: "/products",
+        noindex: true,
+      });
     }
     const { product } = loaderData;
     const title = `${product.name} — Export Quality | SAM Exim`;
     const description = `Buy export-grade ${product.name} from SAM Exim. Bulk and retail packing, custom grades, worldwide shipping from India.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:image", content: product.image },
-        { name: "twitter:image", content: product.image },
-      ],
-    };
+    return buildSeoHead({
+      title,
+      description,
+      path: `/products/${product.slug}`,
+      image: product.image,
+    });
   },
   component: ProductDetail,
 });
@@ -71,9 +71,13 @@ function ProductDetail() {
           </div>
           <div>
             {category && (
-              <span className="inline-block rounded-full bg-red-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-600">
+              <Link
+                to="/products/category/$category"
+                params={{ category: category.slug }}
+                className="inline-block rounded-full bg-red-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-red-600 transition-colors hover:bg-red-200"
+              >
                 {category.name}
-              </span>
+              </Link>
             )}
             <h1 className="mt-3 text-3xl font-extrabold text-gray-900 sm:text-4xl">
               {product.name}

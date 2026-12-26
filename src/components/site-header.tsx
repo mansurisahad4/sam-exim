@@ -89,8 +89,8 @@ export function SiteHeader() {
                     {categories.map((c) => (
                       <Link
                         key={c.slug}
-                        to="/products"
-                        search={{ category: c.slug }}
+                        to="/products/category/$category"
+                        params={{ category: c.slug }}
                         onClick={() => setDropdownOpen(false)}
                         className="block px-4 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-red-50 hover:text-red-600"
                       >

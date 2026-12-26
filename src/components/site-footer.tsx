@@ -41,11 +41,17 @@ export function SiteFooter() {
           <div>
             <h3 className="mb-4 font-display text-lg font-bold text-white">Help</h3>
             <ul className="space-y-2.5 text-sm text-gray-300">
-              {["Search", "Help", "Information", "Privacy Policy", "Shipping Details"].map((item) => (
-                <li key={item}>
-                  <Link to="/" className="flex items-center gap-1.5 transition-colors hover:text-white">
+              {[
+                { label: "Browse Products", to: "/products" },
+                { label: "Help & Enquiries", to: "/contact" },
+                { label: "Company Info", to: "/about" },
+                { label: "Quality Certificates", to: "/certificates" },
+                { label: "Shipping Details", to: "/contact" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link to={item.to} className="flex items-center gap-1.5 transition-colors hover:text-white">
                     <ChevronRight className="size-3 text-white" />
-                    <span>{item}</span>
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ))}
@@ -59,8 +65,9 @@ export function SiteFooter() {
               {[
                 { label: "Contact Us", to: "/contact" },
                 { label: "About Us", to: "/about" },
-                { label: "Certificates", to: "/about" },
+                { label: "Certificates", to: "/certificates" },
                 { label: "Products", to: "/products" },
+                { label: "Blogs", to: "/blogs" },
                 { label: "Bulk Enquiry", to: "/contact" },
               ].map((item) => (
                 <li key={item.label}>

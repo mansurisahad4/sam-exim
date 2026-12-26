@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { blogs } from "@/data/site";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/blogs/$slug")({
   loader: ({ params }) => {
@@ -12,17 +13,21 @@ export const Route = createFileRoute("/blogs/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return {
-        meta: [{ title: "Blog not found | SAM Exim" }, { name: "robots", content: "noindex" }],
-      };
+      return buildSeoHead({
+        title: "Blog not found | SAM Exim",
+        description: "The requested blog article could not be found.",
+        path: "/blogs",
+        noindex: true,
+      });
     }
     const { blog } = loaderData;
-    return {
-      meta: [
-        { title: `${blog.title} | SAM Exim Blog` },
-        { name: "description", content: blog.desc },
-      ],
-    };
+    return buildSeoHead({
+      title: `${blog.title} | SAM Exim Blog`,
+      description: blog.desc,
+      path: `/blogs/${blog.slug}`,
+      image: blog.image,
+      type: "article",
+    });
   },
   component: BlogDetail,
 });

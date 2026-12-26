@@ -13,27 +13,16 @@ import {
   whyUs,
   blogs,
 } from "@/data/site";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Home - SAM Exim | Indian Food Import & Export" },
-      {
-        name: "description",
-        content:
-          "Welcome to SAM Exim — Your Trusted Partner in Global Food Import & Export. Exporters of Whole Spices, Dates, Dry Fruits, Seeds, Herbs and Dehydrated Products.",
-      },
-      {
-        property: "og:title",
-        content: "Home - SAM Exim",
-      },
-      {
-        property: "og:description",
-        content:
-          "At SAM Exim, we bring the authentic flavors of India to the global stage.",
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Home - SAM Exim | Indian Food Import & Export",
+      description:
+        "Welcome to SAM Exim — Your Trusted Partner in Global Food Import & Export. Exporters of Whole Spices, Dates, Dry Fruits, Seeds, Herbs and Dehydrated Products.",
+      path: "/",
+    }),
   component: Home,
 });
 
@@ -268,8 +257,8 @@ function Home() {
             {categories.map((c) => (
               <Link
                 key={c.slug}
-                to="/products"
-                search={{ category: c.slug }}
+                to="/products/category/$category"
+                params={{ category: c.slug }}
                 className="group relative overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-gray-100">
@@ -397,9 +386,11 @@ function Home() {
 
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {blogs.map((b) => (
-              <div
+              <Link
                 key={b.slug}
-                className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:shadow-xl"
+                to="/blogs/$slug"
+                params={{ slug: b.slug }}
+                className="group block overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:shadow-xl"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-gray-100">
                   <img
@@ -421,7 +412,7 @@ function Home() {
                     {b.desc}
                   </p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

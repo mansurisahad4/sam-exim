@@ -4,18 +4,16 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { certifications } from "@/data/site";
 import { X, ZoomIn } from "lucide-react";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/certificates")({
-  head: () => ({
-    meta: [
-      { title: "Certificates - SAM Exim | FSSAI, APEDA, ISO, Spice Board" },
-      {
-        name: "description",
-        content:
-          "Official export & quality certificates of SAM Exim: APEDA RCMC, Baghban Trademark, CBC RCMC, FSSAI License, IEC, Spice Board, GST, Udyam Registration.",
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Certificates - SAM Exim | FSSAI, APEDA, ISO, Spice Board",
+      description:
+        "Official export & quality certificates of SAM Exim: APEDA RCMC, Baghban Trademark, CBC RCMC, FSSAI License, IEC, Spice Board, GST, Udyam Registration.",
+      path: "/certificates",
+    }),
   component: CertificatesPage,
 });
 

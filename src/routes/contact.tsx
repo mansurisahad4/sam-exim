@@ -4,18 +4,16 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { company, categories } from "@/data/site";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us - SAM Exim | Bulk Enquiry & Export Desk" },
-      {
-        name: "description",
-        content:
-          "Contact SAM Exim for bulk enquiries, quotes and samples of Indian spices, dates, dry fruits and agricultural products.",
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "Contact Us - SAM Exim | Bulk Enquiry & Export Desk",
+      description:
+        "Contact SAM Exim for bulk enquiries, quotes and samples of Indian spices, dates, dry fruits and agricultural products.",
+      path: "/contact",
+    }),
   component: ContactPage,
 });
 

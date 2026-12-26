@@ -3,18 +3,17 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { company } from "@/data/site";
 import { Award, CheckCircle2, Globe2, Leaf, ShieldCheck, Sparkles, Truck, Users } from "lucide-react";
+import { buildSeoHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us - SAM Exim | Indian Food Import & Export" },
-      {
-        name: "description",
-        content:
-          "Learn about SAM Exim — Co-founded by Samir Pathan. Exporters of premium Indian spices, dates, dry fruits and agricultural products worldwide.",
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: "About Us - SAM Exim | Indian Food Import & Export",
+      description:
+        "Learn about SAM Exim — Co-founded by Samir Pathan. Exporters of premium Indian spices, dates, dry fruits and agricultural products worldwide.",
+      path: "/about",
+      image: "/images/about-hero-bg.jpg",
+    }),
   component: AboutPage,
 });
 
