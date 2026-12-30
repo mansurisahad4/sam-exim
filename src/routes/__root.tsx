@@ -84,8 +84,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "SAM Exim exports premium Indian spices, dates, dry fruits and dehydrated food products worldwide.",
       },
       { name: "author", content: "SAM Exim" },
+      {
+        name: "google-site-verification",
+        content: "S5Jw3i9AkOPkc6qlJEKyDLW38K2nesMmYkuz8j-5syg",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      {
+        async: true,
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-TFXT9GWR",
+      },
+      {
+        children: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+      },
     ],
     links: [
       {
